@@ -8,7 +8,7 @@ COPY test ./test
 RUN npm test && npm prune --omit=dev
 
 # ---- Etapa productiva: solo runtime + dependencias de producción ----
-FROM node:20-alpine AS runtime
+FROM node:14-alpine AS runtime
 ENV NODE_ENV=production
 # El runtime no necesita gestores de paquetes (herramientas de desarrollo)
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
