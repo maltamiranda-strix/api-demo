@@ -9,8 +9,8 @@ Microservicio de ejemplo (Node.js + Express) que consume la CI centralizada de
 
 ## Pipeline
 
-1. `ci` (workflow reutilizable): tests, build local, Trivy (bloquea CRITICAL), publicación en GHCR con tag `sha-<commit>`.
-2. `despliegue-simulado`: usa el environment `production`, que exige aprobación manual de un revisor antes de imprimir "Iniciando despliegue hacia Producción".
+1. `ci` (workflow reutilizable): tests, build local, Trivy (bloquea CRITICAL), publicación en GHCR con tag `sha-<commit>` y attestation de procedencia. En pull requests se escanea pero no se publica.
+2. `despliegue-simulado`: usa el environment `production`, que exige aprobación manual de un revisor y solo acepta despliegues desde `main`, antes de imprimir "Iniciando despliegue hacia Producción".
 
 ## Demostración del gatekeeper (Fase 3)
 

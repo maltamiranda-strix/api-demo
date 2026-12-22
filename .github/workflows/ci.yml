@@ -10,22 +10,34 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Por defecto solo lectura; cada job amplía lo mínimo necesario.
+permissions:
+  contents: read
+
 jobs:
   ci:
     permissions:
       contents: read
       packages: write
+      attestations: write
+      id-token: write
     uses: maltamiranda-strix/ci-central/.github/workflows/ci-docker.yml@v1
     with:
       image-name: ${{ github.repository }}
+      publish: ${{ github.event_name == 'push' }}
 
   despliegue-simulado:
     needs: ci
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     environment: production   # requiere aprobación manual de un revisor
     steps:
-      - run: |
+      - name: Despliegue simulado
+        env:
+          IMAGE: ${{ needs.ci.outputs.image }}
+          DIGEST: ${{ needs.ci.outputs.digest }}
+        run: |
           echo "Iniciando despliegue hacia Producción"
-          echo "Imagen: ${{ needs.ci.outputs.image }}"
-          echo "Digest: ${{ needs.ci.outputs.digest }}"
+          echo "Imagen: $IMAGE"
+          echo "Digest: $DIGEST"
