@@ -14,4 +14,4 @@ Microservicio de ejemplo (Node.js + Express) que consume la CI centralizada de
 
 ## Demostración del gatekeeper (Fase 3)
 
-Un commit que cambia la base a `node:14-alpine` hace fallar el run en el paso de Trivy y no publica la imagen. Ver ese run en la pestaña Actions. Un commit posterior restaura la base segura.
+Un commit que cambia la base de runtime a `node:14.0.0-alpine` hace fallar el run en el paso de Trivy y no publica la imagen. Ver ese run en la pestaña Actions. Un commit posterior restaura la base segura.
