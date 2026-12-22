@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+      packages: write
+    uses: maltamiranda-strix/ci-central/.github/workflows/ci-docker.yml@v1
+    with:
+      image-name: ${{ github.repository }}
+
+  despliegue-simulado:
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # requiere aprobación manual de un revisor
+    steps:
+      - run: |
+          echo "Iniciando despliegue hacia Producción"
+          echo "Imagen: ${{ needs.ci.outputs.image }}"
+          echo "Digest: ${{ needs.ci.outputs.digest }}"
