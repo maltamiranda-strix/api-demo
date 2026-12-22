@@ -15,3 +15,7 @@ Microservicio de ejemplo (Node.js + Express) que consume la CI centralizada de
 ## Demostración del gatekeeper (Fase 3)
 
 Un commit que cambia la base de runtime a `node:14.0.0-alpine` hace fallar el run en el paso de Trivy y no publica la imagen. Ver ese run en la pestaña Actions. Un commit posterior restaura la base segura.
+
+## Documentación
+
+Arquitectura, decisiones de diseño, evidencias y referencias: [ci-central/docs/arquitectura-ci-centralizada.pdf](https://github.com/maltamiranda-strix/ci-central/blob/main/docs/arquitectura-ci-centralizada.pdf).
