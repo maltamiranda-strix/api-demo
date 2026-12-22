@@ -1,5 +1,5 @@
 # ---- Etapa de build: instala dependencias y herramientas ----
-FROM node:20-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -8,7 +8,7 @@ COPY test ./test
 RUN npm test && npm prune --omit=dev
 
 # ---- Etapa productiva: solo runtime + dependencias de producción ----
-FROM node:20-alpine AS runtime
+FROM node:26-alpine AS runtime
 ENV NODE_ENV=production
 # El runtime no necesita gestores de paquetes (herramientas de desarrollo)
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
